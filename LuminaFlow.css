@@ -1,0 +1,166 @@
+/**
+ * @file LuminaFlow.css
+ * @date 21.08.2025
+ * @author RMSHE
+ *
+ * < LuminaFlow >
+ * Copyright(C) 2025 RMSHE. All rights reserved.
+ *
+ * This program is free software : you can redistribute it and /or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.If not, see < https://www.gnu.org/licenses/>.
+ *
+ * Electronic Mail : asdfghjkl851@outlook.com
+ */
+
+:root {
+    /* 颜色 */
+    --color-background: #181818;
+    /* 深色背景色 */
+    --color-background-soft: #303030;
+    /* 浅色背景色 */
+    --color-background-mute: #171717;
+    /* 中性背景色 */
+    --navbar-background: rgba(0, 0, 0, 0.11);
+    /* 导航栏背景色 */
+    --modal-background: #171717;
+}
+
+* {
+    box-sizing: border-box;
+    /*font-family: 'Consolas','Noto Sans SC','思源黑体','微软雅黑' !important;*/
+}
+
+/* Chat消息入场动画配置 */
+@keyframes messagePop {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) rotateX(-16deg) scale(0.92);
+        filter: blur(32px) brightness(0.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+        filter: blur(0px) brightness(1);
+    }
+}
+
+/* Chat消息容器 */
+.message-content-container {
+    /* 应用Chat消息入场动画 */
+    will-change: transform, opacity, filter;
+    animation-fill-mode: forwards;
+    animation: messagePop 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Chat输入框未聚焦 */
+.inputbar-container {
+    background-color: rgba(48, 48, 48, 0);
+    /* 输入框背景色 */
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    /* 输入框边框颜色 */
+    border-radius: 18px;
+    /* 输入框边框圆角 */
+    box-shadow: 0 5px 30px -12px rgba(0, 0, 0, 0.8);
+    /* 阴影*/
+    transition: all 0.3s ease;
+    /* 为交互增加平滑过渡 */
+}
+
+/* Chat输入框聚焦 */
+.inputbar-container:focus-within {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: #303030;
+    /* 输入框背景色 */
+    box-shadow: 0 5px 50px -12px rgba(0, 0, 0, 0);
+    /* 阴影*/
+}
+
+/* 文本输入框、选择器等 */
+.ant-input-outlined,
+.ant-input-number,
+.ant-picker,
+.ant-select .ant-select-selector,
+.ant-select-dropdown,
+.ant-mentions {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+    backdrop-filter: blur(32px);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-s;
+}
+
+/* 默认按钮 */
+.ant-btn-default {
+    background-color: rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-s
+}
+
+.ant-btn-default:hover,
+.ant-btn-default:focus {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 模型服务商列表 */
+.ant-collapse {
+    background-color: var(--color-background-soft) !important;
+}
+
+/* 内容容器 */
+#content-container {
+    background-color: #212121 !important;
+    /* 内容容器背景色 */
+}
+
+/* 代码块 */
+code {
+    font-family: 'JetBrains Mono' !important;
+    color: #ea928a;
+    /* 代码文字颜色 */
+    background: #424242 !important;
+    /* 代码背景色 */
+    border-radius: 6px !important;
+    padding: 2px 6px !important;
+    font-size: 0.8em !important;
+}
+
+
+/* 模态框弹出动画配置 */
+@keyframes modalPop {
+    0% {
+        opacity: 0;
+        transform: translateY(4px) rotateX(-60deg) scale(0.9);
+        filter: blur(32px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+        filter: blur(0px);
+    }
+}
+
+/* 模态框 */
+.ant-modal-root .ant-modal-mask {
+    background-color: transparent;
+}
+
+.ant-modal .ant-modal-content {
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(45px);
+    animation: modalPop 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ant-modal .ant-modal-header {
+    background-color: unset;
+}
